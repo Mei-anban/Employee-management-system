@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+        <h1>Projects</h1>
+        <p>Manage company Project</p>
+    </div>
+
+    <a href="{% url 'project_add' %}" class="btn">
+        + Add Project
+    </a>
+
+</div>
+<table>
+
+    <tr>
+        <th>ID</th>
+        <th>Project Name</th>
+        <th>Description</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+    </tr>
+
+    {% for project in projects %}
+
+    <tr>
+
+        <td>{{ project.id }}</td>
+        <td>{{ project.name }}</td>
+        <td>{{ project.description }}</td>
+        <td>{{ project.start_date }}</td>
+        <td>{{ project.end_date }}</td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="5">No projects found.</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+
+<div>
+<h1>{{ employee.name }}</h1>
+<p>Employee details</p>
+</div>
+
+<div>
+
+<a
+href="{% url 'employee_edit' employee.id %}"
+class="btn btn-warning">
+Edit
+</a>
+
+<a
+href="{% url 'employee_list' %}"
+class="btn btn-secondary">
+Back
+</a>
+
+</div>
+
+</div>
+
+
+<div class="detail-box">
+
+<div class="detail-grid">
+
+<div class="detail-item">
+<small>Employee ID</small>
+<strong>#{{ employee.id }}</strong>
+</div>
+
+<div class="detail-item">
+<small>Name</small>
+<strong>{{ employee.name }}</strong>
+</div>
+
+<div class="detail-item">
+<small>Email</small>
+<strong>{{ employee.email }}</strong>
+</div>
+
+<div class="detail-item">
+<small>Phone</small>
+<strong>{{ employee.phone }}</strong>
+</div>
+
+<div class="detail-item">
+<small>Department</small>
+<strong>{{ employee.department.name }}</strong>
+</div>
+
+<div class="detail-item">
+<small>Joining Date</small>
+<strong>{{ employee.joining_date }}</strong>
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

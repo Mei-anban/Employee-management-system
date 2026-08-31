@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+        <h1>Departments</h1>
+        <p>Manage company departments</p>
+    </div>
+
+    <a href="{% url 'department_add' %}" class="btn">
+        + Add Department
+    </a>
+
+</div>
+
+
+<div class="table-box">
+
+    <table>
+
+        <thead>
+
+            <tr>
+                <th>ID</th>
+                <th>Department</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            {% for department in departments %}
+
+            <tr>
+
+                <td>
+                    #{{ department.id }}
+                </td>
+
+                <td>
+                    <strong>
+                        {{ department.name }}
+                    </strong>
+                </td>
+
+                <td>
+                    {{ department.description|default:"No description" }}
+                </td>
+
+                <td>
+
+                    <div class="actions">
+
+                        <a
+                            href="{% url 'department_edit' department.id %}"
+                            class="btn btn-warning"
+                        >
+                            Edit
+                        </a>
+
+                        <a
+                            href="{% url 'department_delete' department.id %}"
+                            class="btn btn-danger"
+                            onclick="return confirm('Delete this department?')"
+                        >
+                            Delete
+                        </a>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="4">
+
+                    <div class="empty">
+
+                        No departments found.
+
+                        <br><br>
+
+                        <a
+                            href="{% url 'department_add' %}"
+                            class="btn"
+                        >
+                            Add First Department
+                        </a>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

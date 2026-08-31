@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+
+<div>
+<h1>{{ project.name }}</h1>
+<p>Project details</p>
+</div>
+
+<div>
+
+<a
+href="{% url 'project_edit' project.id %}"
+class="btn btn-warning">
+Edit
+</a>
+
+<a
+href="{% url 'project_list' %}"
+class="btn btn-secondary">
+Back
+</a>
+
+</div>
+
+</div>
+
+
+<div class="detail-box">
+
+<div class="detail-grid">
+
+<div class="detail-item">
+<small>Project ID</small>
+<strong>#{{ project.id }}</strong>
+</div>
+
+<div class="detail-item">
+<small>Project Name</small>
+<strong>{{ project.name }}</strong>
+</div>
+
+<div class="detail-item">
+<small>Start Date</small>
+<strong>{{ project.start_date }}</strong>
+</div>
+
+<div class="detail-item">
+<small>End Date</small>
+<strong>{{ project.end_date|default:"Not specified" }}</strong>
+</div>
+
+<div class="detail-item">
+<small>Description</small>
+<strong>{{ project.description|default:"No description" }}</strong>
+</div>
+
+</div>
+
+
+<br>
+
+
+<h2>Assigned Employees</h2>
+
+<br>
+
+
+<div class="table-box">
+
+<table>
+
+<thead>
+<tr>
+<th>Employee</th>
+<th>Email</th>
+<th>Department</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for employee in project.employees.all %}
+
+<tr>
+
+<td>{{ employee.name }}</td>
+
+<td>{{ employee.email }}</td>
+
+<td>{{ employee.department.name }}</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="3">
+<div class="empty">
+No employees assigned.
+</div>
+</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Edit Department</h1>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <label>Department Name</label>
+    <br>
+
+    <input
+        type="text"
+        name="name"
+        value="{{ department.name }}"
+        required
+    >
+
+    <br>
+
+    <button type="submit" class="btn">
+        Update Department
+    </button>
+
+</form>
+
+{% endblock %}

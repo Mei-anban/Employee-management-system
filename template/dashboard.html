@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<!-- HERO -->
+
+<div class="hero">
+
+    <div class="hero-content">
+
+        <small>WELCOME BACK, ADMIN</small>
+
+        <h1>Employee Management</h1>
+
+        <p>
+            Manage your employees, departments, projects,
+            attendance, leave and salary from one place.
+        </p>
+
+    </div>
+
+
+    <div class="hero-art">
+
+        <div class="art-card one">
+
+            <div class="art-number">
+                {{ employee_count }}
+            </div>
+
+            <div class="art-line"></div>
+
+            <small>
+                Employees
+            </small>
+
+        </div>
+
+
+        <div class="art-card two">
+
+            <div class="art-number">
+                {{ project_count }}
+            </div>
+
+            <div class="art-line"></div>
+
+            <small>
+                Projects
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- PAGE HEADER -->
+
+<div class="page-header">
+
+    <div>
+
+        <h1>Dashboard Overview</h1>
+
+        <p>
+            Here's what's happening in your organization.
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- STAT CARDS -->
+
+<div class="card-container">
+
+
+    <div class="card">
+
+        <div class="card-icon">
+            ▦
+        </div>
+
+        <div class="card-title">
+            DEPARTMENTS
+        </div>
+
+        <div class="card-number">
+            {{ department_count }}
+        </div>
+
+    </div>
+
+
+
+    <div class="card">
+
+        <div class="card-icon">
+            ♙
+        </div>
+
+        <div class="card-title">
+            EMPLOYEES
+        </div>
+
+        <div class="card-number">
+            {{ employee_count }}
+        </div>
+
+    </div>
+
+
+
+    <div class="card">
+
+        <div class="card-icon">
+            ◆
+        </div>
+
+        <div class="card-title">
+            PROJECTS
+        </div>
+
+        <div class="card-number">
+            {{ project_count }}
+        </div>
+
+    </div>
+
+
+
+    <div class="card">
+
+        <div class="card-icon">
+            ✓
+        </div>
+
+        <div class="card-title">
+            ATTENDANCE
+        </div>
+
+        <div class="card-number">
+            {{ attendance_count }}
+        </div>
+
+    </div>
+
+
+
+    <div class="card">
+
+        <div class="card-icon">
+            ◷
+        </div>
+
+        <div class="card-title">
+            LEAVE REQUESTS
+        </div>
+
+        <div class="card-number">
+            {{ leave_count }}
+        </div>
+
+    </div>
+
+
+
+    <div class="card">
+
+        <div class="card-icon">
+            ₹
+        </div>
+
+        <div class="card-title">
+            SALARY RECORDS
+        </div>
+
+        <div class="card-number">
+            {{ salary_count }}
+        </div>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- QUICK ACTIONS -->
+
+<div class="page-header">
+
+    <div>
+
+        <h1>Quick Actions</h1>
+
+        <p>
+            Quickly access the most used modules.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="card-container">
+
+
+    <a
+        href="{% url 'employee_add' %}"
+        class="card">
+
+        <div class="card-icon">
+            +
+        </div>
+
+        <div class="card-title">
+            EMPLOYEE
+        </div>
+
+        <div class="card-number"
+             style="font-size:18px;">
+            Add Employee
+        </div>
+
+    </a>
+
+
+    <a
+        href="{% url 'project_add' %}"
+        class="card">
+
+        <div class="card-icon">
+            +
+        </div>
+
+        <div class="card-title">
+            PROJECT
+        </div>
+
+        <div class="card-number"
+             style="font-size:18px;">
+            Add Project
+        </div>
+
+    </a>
+
+
+    <a
+        href="{% url 'attendance_add' %}"
+        class="card">
+
+        <div class="card-icon">
+            ✓
+        </div>
+
+        <div class="card-title">
+            ATTENDANCE
+        </div>
+
+        <div class="card-number"
+             style="font-size:18px;">
+            Mark Attendance
+        </div>
+
+    </a>
+
+
+</div>
+
+
+{% endblock %}

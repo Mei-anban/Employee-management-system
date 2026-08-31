@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+
+<div>
+<h1>Edit Project</h1>
+<p>Update project information</p>
+</div>
+
+</div>
+
+
+<div class="form-box">
+
+<form method="POST">
+
+{% csrf_token %}
+
+
+<div class="form-group">
+
+<label>Project Name</label>
+
+<input
+type="text"
+name="name"
+value="{{ project.name }}"
+required>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Description</label>
+
+<textarea
+name="description"
+rows="4">{{ project.description }}</textarea>
+
+</div>
+
+
+<div class="form-row">
+
+<div class="form-group">
+
+<label>Start Date</label>
+
+<input
+type="date"
+name="start_date"
+value="{{ project.start_date|date:'Y-m-d' }}"
+required>
+
+</div>
+
+
+<div class="form-group">
+
+<label>End Date</label>
+
+<input
+type="date"
+name="end_date"
+value="{{ project.end_date|date:'Y-m-d' }}">
+
+</div>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Employees</label>
+
+<select
+name="employees"
+multiple
+style="height:150px;">
+
+{% for employee in employees %}
+
+<option
+value="{{ employee.id }}"
+{% if employee in project.employees.all %}
+selected
+{% endif %}>
+
+{{ employee.name }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+
+<button type="submit" class="btn">
+Update Project
+</button>
+
+<a
+href="{% url 'project_list' %}"
+class="btn btn-secondary">
+Cancel
+</a>
+
+</form>
+
+</div>
+
+{% endblock %}

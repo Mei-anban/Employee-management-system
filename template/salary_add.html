@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+
+<div>
+<h1>Add Salary</h1>
+<p>Create an employee salary record</p>
+</div>
+
+</div>
+
+
+<div class="form-box">
+
+<form method="POST">
+
+{% csrf_token %}
+
+
+<div class="form-group">
+
+<label>Employee</label>
+
+<select name="employee" required>
+
+<option value="">
+Select Employee
+</option>
+
+{% for employee in employees %}
+
+<option value="{{ employee.id }}">
+{{ employee.name }}
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Month</label>
+
+<input
+type="text"
+name="month"
+placeholder="Example: August 2026"
+required>
+
+</div>
+
+
+<div class="form-row">
+
+<div class="form-group">
+
+<label>Basic Salary</label>
+
+<input
+type="number"
+step="0.01"
+name="basic_salary"
+placeholder="30000"
+required>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Allowance</label>
+
+<input
+type="number"
+step="0.01"
+name="allowance"
+placeholder="5000"
+value="0"
+required>
+
+</div>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Deduction</label>
+
+<input
+type="number"
+step="0.01"
+name="deduction"
+placeholder="1000"
+value="0"
+required>
+
+</div>
+
+
+<div class="alert">
+Net Salary = Basic Salary + Allowance - Deduction
+</div>
+
+
+<button type="submit" class="btn">
+Add Salary
+</button>
+
+<a
+href="{% url 'salary_list' %}"
+class="btn btn-secondary">
+Cancel
+</a>
+
+</form>
+
+</div>
+
+{% endblock %}

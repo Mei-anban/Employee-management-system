@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+
+<div>
+<h1>Add Project</h1>
+<p>Create project and assign employees</p>
+</div>
+
+</div>
+
+
+<div class="form-box">
+
+<form method="POST">
+
+{% csrf_token %}
+
+
+<div class="form-group">
+
+<label>Project Name</label>
+
+<input
+type="text"
+name="name"
+placeholder="Enter project name"
+required>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Description</label>
+
+<textarea
+name="description"
+rows="4"
+placeholder="Enter project description"></textarea>
+
+</div>
+
+
+<div class="form-row">
+
+<div class="form-group">
+
+<label>Start Date</label>
+
+<input
+type="date"
+name="start_date"
+required>
+
+</div>
+
+
+<div class="form-group">
+
+<label>End Date</label>
+
+<input
+type="date"
+name="end_date">
+
+</div>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Assign Employees</label>
+
+<select
+name="employees"
+multiple
+style="height:150px;">
+
+{% for employee in employees %}
+
+<option value="{{ employee.id }}">
+{{ employee.name }}
+</option>
+
+{% endfor %}
+
+</select>
+
+<small>
+Hold Ctrl to select multiple employees.
+</small>
+
+</div>
+
+
+<button type="submit" class="btn">
+Add Project
+</button>
+
+<a
+href="{% url 'project_list' %}"
+class="btn btn-secondary">
+Cancel
+</a>
+
+</form>
+
+</div>
+
+{% endblock %}
